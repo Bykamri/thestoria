@@ -6,12 +6,15 @@
     "packages/*"
   ],
   "scripts": {
-    "dev" :  "bun run --cwd packages/client dev"
+    "dev": "concurrently \"bun run --cwd packages/server dev\" \"bun run --cwd packages/client dev\""
   },
   "devDependencies": {
     "@types/bun": "latest"
   },
   "peerDependencies": {
     "typescript": "^5"
+  },
+  "dependencies": {
+    "concurrently": "^10.0.3"
   }
 }
